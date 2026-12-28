@@ -43,8 +43,14 @@ def column_full(board, column):
     # TODO: check whether the column can still accept a piece
     return column_top_row(board,column) == -1
 
-# Step 5 - valid_moves (not yet solved)
-# TODO: implement
+# Step 5 - valid_moves
+def valid_moves(board):
+    # TODO: return a list of column indices that still have at least one empty row
+    moves = []
+    for i in range(board.shape[1]):
+        if not column_full(board,i):
+            moves.append(i)
+    return moves
 
 # Step 6 - four_in_a_row_horizontal (not yet solved)
 # TODO: implement
