@@ -25,8 +25,15 @@ def column_top_row(board, column):
             return i
     return -1
 
-# Step 3 - drop_piece (not yet solved)
-# TODO: implement
+# Step 3 - drop_piece
+def drop_piece(board, column, player):
+    # TODO: place `player` in the lowest empty row of `column` and return the new board
+    low = column_top_row(board,column)
+    if low == -1:
+        raise ValueError
+    nb = board.copy()
+    nb[low,column] = player
+    return nb
 
 # Step 4 - column_full (not yet solved)
 # TODO: implement
