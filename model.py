@@ -134,8 +134,20 @@ def step_env(board, column, player):
 
     return (board, *is_terminal(board), other_player(player))
 
-# Step 15 - encode_board (not yet solved)
-# TODO: implement
+# Step 15 - encode_board
+def encode_board(board, current_player):
+    """Encode a 6x7 board as a (2, 6, 7) float32 tensor from current_player's view."""
+    # TODO: build two binary planes (current player, opponent) and stack them
+    second = 1 if current_player == 2 else 2
+    curr = (board  == current_player)
+    second = (board == second)
+
+    res = np.zeros((2,6,7),dtype='float32')
+    res[0] = curr
+    res[1] = second
+
+
+    return res
 
 # Step 16 - board_to_torch_tensor (not yet solved)
 # TODO: implement
