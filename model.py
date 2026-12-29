@@ -75,8 +75,24 @@ def four_in_a_row_vertical(board):
     # TODO: scan every column for four consecutive matching non-zero pieces vertically
     return four_in_a_row_horizontal(board.T)
 
-# Step 8 - four_in_a_row_diagonal_down_right (not yet solved)
-# TODO: implement
+# Step 8 - four_in_a_row_diagonal_down_right
+def check_diagonal(vals):
+    for i in range(len(vals[0]) -1):
+        if (vals[0][i+1] - vals[0][i], vals[1][i+1] -vals[1][i]) != (1,1):
+            return 0
+    return 1
+
+
+def four_in_a_row_diagonal_down_right(board):
+    # TODO: scan every down-right diagonal of the 6x7 board for four matching non-zero pieces
+    one = np.where(board ==1)
+    two = np.where(board ==2)
+    
+    if len(one[0]) >= 4:
+        return check_diagonal(one)
+    if len(two[0]) >= 4:
+        return check_diagonal(two) +1
+    return 0
 
 # Step 9 - four_in_a_row_diagonal_up_right (not yet solved)
 # TODO: implement
