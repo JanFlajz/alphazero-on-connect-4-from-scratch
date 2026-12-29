@@ -94,8 +94,11 @@ def four_in_a_row_diagonal_down_right(board):
         return check_diagonal(two) +1
     return 0
 
-# Step 9 - four_in_a_row_diagonal_up_right (not yet solved)
-# TODO: implement
+# Step 9 - four_in_a_row_diagonal_up_right
+def four_in_a_row_diagonal_up_right(board):
+    # TODO: scan every up-right diagonal for four consecutive matching non-zero pieces
+    #print(np.flip(board))
+    return four_in_a_row_diagonal_down_right(np.flip(board,axis=0))
 
 # Step 10 - check_winner (not yet solved)
 # TODO: implement
