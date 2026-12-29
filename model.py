@@ -52,8 +52,23 @@ def valid_moves(board):
             moves.append(i)
     return moves
 
-# Step 6 - four_in_a_row_horizontal (not yet solved)
-# TODO: implement
+# Step 6 - four_in_a_row_horizontal
+import numpy as np
+def four_in_a_row_horizontal(board):
+    # TODO: scan every row for four consecutive matching non-zero pieces horizontally
+    
+    for  row in board:
+        
+        is_change = np.concatenate(([True], row[1:] != row[:-1]))
+        start_indices = np.where(is_change)[0]
+        values = row[start_indices]
+        lengths = np.diff(np.append(start_indices, len(row)))
+        for i in range(len(values)):
+            if values[i] != 0 and lengths[i] >= 4:
+                return values[i]
+        
+
+    return 0
 
 # Step 7 - four_in_a_row_vertical (not yet solved)
 # TODO: implement
