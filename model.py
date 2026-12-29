@@ -108,8 +108,10 @@ def check_winner(board):
     # TODO: combine the four direction scans and return the first non-zero result
     return max(four_in_a_row_horizontal(board), four_in_a_row_vertical(board), four_in_a_row_diagonal_down_right(board), four_in_a_row_diagonal_up_right(board))
 
-# Step 11 - board_is_full (not yet solved)
-# TODO: implement
+# Step 11 - board_is_full
+def board_is_full(board):
+    # TODO: return True when no column has an empty slot left
+    return len(np.where(board[0] == 0)[0]) < 1
 
 # Step 12 - is_terminal (not yet solved)
 # TODO: implement
