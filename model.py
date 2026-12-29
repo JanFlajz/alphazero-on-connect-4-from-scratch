@@ -113,8 +113,13 @@ def board_is_full(board):
     # TODO: return True when no column has an empty slot left
     return len(np.where(board[0] == 0)[0]) < 1
 
-# Step 12 - is_terminal (not yet solved)
-# TODO: implement
+# Step 12 - is_terminal
+def is_terminal(board):
+    # TODO: return (done, winner) using check_winner and board_is_full.
+    is_full = board_is_full(board)
+    winner = int(check_winner(board))
+    done = bool((winner > 0) or is_full )
+    return (done,winner)
 
 # Step 13 - other_player (not yet solved)
 # TODO: implement
