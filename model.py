@@ -200,8 +200,29 @@ def init_value_head(hidden_channels=16):
 
     return model
 
-# Step 20 - build_policy_value_net (not yet solved)
-# TODO: implement
+# Step 20 - build_policy_value_net
+import torch
+import torch.nn as nn
+
+def build_policy_value_net(in_channels=2, hidden_channels=16, num_columns=7):
+    """Compose backbone + policy head + value head into one nn.Module."""
+    # TODO: build an nn.Module with backbone, policy_head, value_head attributes
+    class Model(nn.Module):
+        def __init__(self)-> None:
+            super().__init__()
+            self.backbone = init_conv_backbone(in_channels,hidden_channels)
+            self.policy_head = init_policy_head(hidden_channels,num_columns)
+            self.value_head = init_value_head(hidden_channels)
+        def forward(self,x):
+            #batch, in_channels, _,num_columns = x.size()
+            features = self.backbone(x)
+            policy = self.policy_head(features)
+            value = self.value_head(features)
+            return (policy,value)
+            #return features
+
+
+    return Model()
 
 # Step 21 - policy_value_forward (not yet solved)
 # TODO: implement
