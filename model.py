@@ -238,13 +238,7 @@ import numpy as np
 
 def action_mask(board):
     # TODO: return a length-7 boolean mask, True where the column is legal
-    res = []
-
-
-    for r in board.T:
-        res.append(bool(np.any(r==0)))
-
-    return np.array(res)
+    return np.any(board==0,axis=0)
 
 # Step 23 - masked_policy_logits (not yet solved)
 # TODO: implement
