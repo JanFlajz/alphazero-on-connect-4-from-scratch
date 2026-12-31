@@ -281,8 +281,17 @@ def sample_action_from_policy(logits, mask, temperature=1.0):
 
     return int(torch.argmax(legal))
 
-# Step 26 - greedy_action_from_policy (not yet solved)
-# TODO: implement
+# Step 26 - greedy_action_from_policy
+import torch
+
+def greedy_action_from_policy(logits, mask):
+    """Return the argmax legal column index from masked policy logits."""
+    # TODO: mask out illegal columns then return the argmax as a python int
+    logits = masked_policy_logits(logits,mask)
+
+
+
+    return int(torch.argmax(logits))
 
 # Step 27 - make_mcts_node (not yet solved)
 # TODO: implement
