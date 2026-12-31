@@ -240,8 +240,21 @@ def action_mask(board):
     # TODO: return a length-7 boolean mask, True where the column is legal
     return np.any(board==0,axis=0)
 
-# Step 23 - masked_policy_logits (not yet solved)
-# TODO: implement
+# Step 23 - masked_policy_logits
+import torch
+
+def masked_policy_logits(logits, mask):
+    """Set logits at illegal columns to -inf.
+
+    logits: torch.Tensor of shape (..., 7)
+    mask:   bool array/tensor of shape (7,), True = legal
+    returns: torch.Tensor of same shape as logits
+    """
+    # TODO: replace logits at illegal columns with negative infinity
+    
+    #logits[~mask] = float('-inf')
+    #return logits
+    return logits.masked_fill(torch.tensor(~mask),float('-inf'))
 
 # Step 24 - masked_log_softmax (not yet solved)
 # TODO: implement
