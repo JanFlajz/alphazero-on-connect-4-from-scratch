@@ -325,8 +325,20 @@ def ucb_score(parent, child, c_puct=1.5):
 
     return q_child + c_puct * child['prior'] * math.sqrt(parent['visit_count']) / (1 + child['visit_count'])
 
-# Step 30 - select_best_child (not yet solved)
-# TODO: implement
+# Step 30 - select_best_child
+def select_best_child(node, legal_actions, c_puct=1.5):
+    # TODO: return (action, child) maximizing PUCT among legal children of node.
+    best = None
+    score = float('-inf')
+    legal_actions = set(legal_actions)
+    for ch in node['children'].keys():
+        if ch in legal_actions:
+            tmp_score = ucb_score(node, node['children'][ch],c_puct)
+            best = ch if tmp_score > score else best
+            score = tmp_score if tmp_score > score else score
+    
+
+    return best, node['children'][best]
 
 # Step 31 - select_leaf (not yet solved)
 # TODO: implement
