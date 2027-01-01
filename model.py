@@ -293,8 +293,21 @@ def greedy_action_from_policy(logits, mask):
 
     return int(torch.argmax(logits))
 
-# Step 27 - make_mcts_node (not yet solved)
-# TODO: implement
+# Step 27 - make_mcts_node
+def make_mcts_node(prior=0.0, parent=None):
+    # TODO: build a dict with prior, visit_count, value_sum, children, and parent fields.
+    
+    node = {
+        'prior' : prior,
+        'visit_count':0,
+        'value_sum':0.0,
+        'children' : dict(),
+        'parent' : parent,
+
+    }
+
+
+    return node
 
 # Step 28 - node_q_value (not yet solved)
 # TODO: implement
