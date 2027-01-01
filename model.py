@@ -334,8 +334,12 @@ def select_best_child(node, legal_actions, c_puct=1.5):
     for ch in node['children'].keys():
         if ch in legal_actions:
             tmp_score = ucb_score(node, node['children'][ch],c_puct)
-            best = ch if tmp_score > score else best
-            score = tmp_score if tmp_score > score else score
+            if tmp_score > score:
+                best = ch 
+                score = tmp_score    
+
+            #best = ch if tmp_score > score else best
+            #score = tmp_score if tmp_score > score else score
     
 
     return best, node['children'][best]
