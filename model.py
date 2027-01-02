@@ -344,8 +344,18 @@ def select_best_child(node, legal_actions, c_puct=1.5):
 
     return best, node['children'][best]
 
-# Step 31 - select_leaf (not yet solved)
-# TODO: implement
+# Step 31 - select_leaf
+def select_leaf(root, c_puct):
+    # TODO: walk down the MCTS tree picking the best PUCT child until a non-expanded node is reached
+    idx = 0
+    best = root
+    while True:
+        if len(best['children']) > 0:
+            idx,best = select_best_child(best,best['children'].keys(),c_puct)
+        else:
+            break
+
+    return best
 
 # Step 32 - evaluate_with_network (not yet solved)
 # TODO: implement
